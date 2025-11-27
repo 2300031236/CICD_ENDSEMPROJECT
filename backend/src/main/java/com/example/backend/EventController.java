@@ -7,7 +7,7 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/events")
-@CrossOrigin(origins = "*") // allows frontend to connect
+@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:5173", "http://localhost:30040"})
 public class EventController {
 
     @Autowired

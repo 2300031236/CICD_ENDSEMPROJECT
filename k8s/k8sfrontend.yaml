@@ -14,21 +14,25 @@ spec:
     spec:
       containers:
       - name: frontend
-        # Ensure this matches your Docker Hub image exactly
-        image: bhuvanesh726/event-frontend:latest
+        image: mohithhhhh/event-frontend:latest
         imagePullPolicy: Always
         ports:
         - containerPort: 5173
+        env:
+        # POINTING TO THE NEW BACKEND PORT
+        - name: VITE_API_BASE_URL
+          value: "http://localhost:30050"
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: frontend
 spec:
-  type: LoadBalancer
+  type: NodePort
   selector:
     app: frontend
   ports:
     - protocol: TCP
-      port: 9096       # <-- Your site will be at http://localhost:9096
-      targetPort: 5173
+      port: 5173      
+      targetPort: 5173 
+      nodePort: 30040 

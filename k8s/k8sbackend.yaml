@@ -14,19 +14,17 @@ spec:
     spec:
       containers:
       - name: backend
-        # Your image from Docker Hub
-        image: bhuvanesh726/event-backend:latest
+        image: mohithhhhh/event-backend:latest
         imagePullPolicy: Always
         ports:
-        - containerPort: 8080  # <-- FIXED: Spring Boot runs on 8080 inside
+        - containerPort: 9001  # <--- CHANGED TO 9001 (Matches your logs)
         env:
         - name: SPRING_DATASOURCE_URL
-          # <-- FIXED: Added 'allowPublicKeyRetrieval' and changed DB name to 'use_db'
           value: "jdbc:mysql://mysql:3306/use_db?allowPublicKeyRetrieval=true&useSSL=false"
         - name: SPRING_DATASOURCE_USERNAME
           value: "root"
         - name: SPRING_DATASOURCE_PASSWORD
-          value: "Mmsdsg123@"  # <-- FIXED: Updated to your new password
+          value: "Mmsdsg123@"
         - name: SPRING_JPA_HIBERNATE_DDL_AUTO
           value: "update"
 ---
@@ -35,10 +33,11 @@ kind: Service
 metadata:
   name: backend
 spec:
-  type: LoadBalancer
+  type: NodePort
   selector:
     app: backend
   ports:
     - protocol: TCP
-      port: 8081       # External Port (We keep 8081 to match your Frontend code)
-      targetPort: 8080 # Internal Port (Must match containerPort above)
+      port: 8081       # Cluster Port
+      targetPort: 9001 # <--- CHANGED TO 9001 (Must match containerPort)
+      nodePort: 30050  # External Port

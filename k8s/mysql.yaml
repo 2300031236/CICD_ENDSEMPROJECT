@@ -16,9 +16,9 @@ spec:
         image: mysql:8.0
         env:
         - name: MYSQL_ROOT_PASSWORD
-          value: "Mmsdsg123@"   # <-- FIXED: Updated to match your Backend
+          value: "Mmsdsg123@"  # UPDATED PASSWORD
         - name: MYSQL_DATABASE
-          value: "use_db"       # <-- FIXED: Updated to match your Backend
+          value: "use_db"      # UPDATED DB NAME
         ports:
         - containerPort: 3306
 ---
