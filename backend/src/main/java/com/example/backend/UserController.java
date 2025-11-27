@@ -10,7 +10,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:5173", "http://localhost:30040"})
+@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:5173", "http://localhost:30040", "http://localhost:31236"})
 
 public class UserController {
 

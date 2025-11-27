@@ -6,7 +6,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/attendees")
-@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:5173", "http://localhost:30040"}) // frontend URL
+@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:5173", "http://localhost:30040", "http://localhost:31236"}) // frontend URL
 public class AttendeeController {
 
     @Autowired
