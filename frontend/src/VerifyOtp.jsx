@@ -13,7 +13,7 @@ export default function VerifyOtp() {
   async function submit(e) {
     e.preventDefault();
     try {
-      const res = await axios.post("http://localhost:9001/api/auth/verify-otp", {
+      const res = await axios.post("http://localhost:8081/api/auth/verify-otp", {
         email,
         otp,
       });

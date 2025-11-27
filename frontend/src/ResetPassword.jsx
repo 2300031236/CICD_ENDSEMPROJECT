@@ -13,7 +13,7 @@ export default function ResetPassword() {
   async function submit(e) {
     e.preventDefault();
     try {
-      const res = await axios.post("http://localhost:9001/api/auth/reset-password", {
+      const res = await axios.post("http://localhost:8081/api/auth/reset-password", {
         email,
         newPassword,
       });

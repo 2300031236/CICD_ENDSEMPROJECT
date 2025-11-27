@@ -14,7 +14,7 @@ export default function Signup() {
   const handleSubmit = async (e) => {
   e.preventDefault();
   try {
-    const res = await axios.post("http://localhost:9001/api/auth/register", user);
+    const res = await axios.post("http://localhost:8081/api/auth/register", user);
 
     // ✅ Accept both 200 (OK) and 201 (Created)
     if (res.status === 200 || res.status === 201) {

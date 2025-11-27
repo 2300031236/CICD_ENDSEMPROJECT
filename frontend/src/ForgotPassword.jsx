@@ -10,7 +10,7 @@ export default function ForgotPassword() {
   async function submit(e) {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:9001/api/auth/forgot-password", { email });
+      await axios.post("http://localhost:8081/api/auth/forgot-password", { email });
       alert("OTP sent to your email!");
       navigate("/verify-otp", { state: { email } });
     } catch (err) {

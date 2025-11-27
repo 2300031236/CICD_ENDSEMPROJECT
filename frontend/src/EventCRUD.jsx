@@ -21,7 +21,7 @@ export default function EventCRUD() {
   const [editId, setEditId] = useState(null);
   const navigate = useNavigate();
 
- const API_URL = "http://localhost:9001/events";
+ const API_URL = "http://localhost:8081/events";
 
   const userName = localStorage.getItem("userName") || "User";
 

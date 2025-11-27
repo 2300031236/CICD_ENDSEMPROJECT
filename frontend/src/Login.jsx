@@ -14,7 +14,7 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:9001/api/auth/login", user);
+      await axios.post("http://localhost:8081/api/auth/login", user);
       alert("Welcome back!");
       localStorage.setItem("userName", user.email.split("@")[0]);
       navigate("/dashboard");
