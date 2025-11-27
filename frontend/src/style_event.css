@@ -1,0 +1,150 @@
+/* --- Sleek & Professional Event Manager Styling --- */
+.crud-section {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f1f1f3;
+  transition: all 0.3s ease;
+}
+
+.crud-card {
+  margin-bottom: 2rem;
+  padding: 1.8rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background-color: #f9fafb;
+  transition: all 0.25s ease-in-out;
+}
+
+.crud-card:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-4px);
+  background-color: #ffffff;
+}
+
+/* ---- Status Tags ---- */
+.status-tag {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: capitalize;
+}
+
+.status-tag.upcoming {
+  background-color: #fff7e6;
+  color: #b45309;
+}
+
+.status-tag.live {
+  background-color: #e6ffed;
+  color: #15803d;
+}
+
+.status-tag.completed {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+/* ---- Table Wrapper ---- */
+.crud-table-wrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  margin-top: 1rem;
+}
+
+.crud-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.crud-table th {
+  background-color: #f3f4f6;
+  text-align: left;
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+  color: #374151;
+  font-weight: 600;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.crud-table td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #f1f1f1;
+  color: #4b5563;
+}
+
+.crud-table tr:hover td {
+  background-color: #f9fafb;
+}
+
+/* ---- Action Buttons ---- */
+.crud-table td button {
+  background-color: #6366f1;
+  color: white;
+  font-size: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  margin-right: 6px;
+  transition: background 0.2s ease;
+}
+
+.crud-table td button:hover {
+  background-color: #4f46e5;
+}
+
+.crud-table td button.delete {
+  background-color: #ef4444;
+}
+
+.crud-table td button.delete:hover {
+  background-color: #dc2626;
+}
+
+/* ---- Empty Table State ---- */
+.crud-table .empty {
+  text-align: center;
+  padding: 1.2rem;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* ---- Form Input Fields ---- */
+.crud-form input,
+.crud-form select {
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  font-size: 0.9rem;
+  width: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.crud-form input:focus,
+.crud-form select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+  outline: none;
+}
+
+.crud-form button.add-btn {
+  background-color: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.7rem 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.crud-form button.add-btn:hover {
+  background-color: #4f46e5;
+}

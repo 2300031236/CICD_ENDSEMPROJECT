@@ -1,37 +1,82 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import api from './api';
-import './Styles.css';
+import React, { useState } from "react";
+import axios from "axios";
+import { useNavigate, Link } from "react-router-dom";
+import "./Styles.css";
 
-const Login = () => {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const navigate = useNavigate();
+export default function Login() {
+  const [user, setUser] = useState({ email: "", password: "" });
+  const navigate = useNavigate();
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        try {
-            const response = await api.post('/login', { email, password });
-            localStorage.setItem('userName', response.data.name);
-            navigate('/dashboard');
-        } catch (error) {
-            alert('Invalid email or password');
-        }
-    };
+  const handleChange = (e) => {
+    setUser({ ...user, [e.target.name]: e.target.value });
+  };
 
-    return (
-        <div className="auth-layout">
-            <nav className="auth-navbar">
-                <Link to="/" className="logo">EventFlow</Link>
-            </nav>
-            <form className="form-card" onSubmit={handleSubmit}>
-                <h2>Welcome Back!</h2>
-                <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-                <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-                <button type="submit" className="btn">Login</button>
-            </form>
-        </div>
-    );
-};
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.post("http://localhost:9001/api/auth/login", user);
+      alert("Welcome back!");
+      localStorage.setItem("userName", user.email.split("@")[0]);
+      navigate("/dashboard");
+    } catch (err) {
+      alert("Invalid credentials! Please try again.");
+    }
+  };
 
-export default Login;
+  return (
+    <div className="auth-page">
+      <div className="auth-card">
+        <h1>Welcome Back 👋</h1>
+        <p className="auth-subtext">
+          Log in to your <b>EventFlow</b> dashboard to manage your events effortlessly.
+        </p>
+
+        <form onSubmit={handleSubmit} className="auth-form">
+          {/* Email */}
+          <div className="input-group">
+            <span className="icon">📧</span>
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              value={user.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          {/* Password */}
+          <div className="input-group">
+            <span className="icon">🔒</span>
+            <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              value={user.password}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          {/* ⭐ Forgot Password Link (NEW) */}
+          <div className="forgot-password" style={{ textAlign: "right", marginBottom: "15px" }}>
+            <Link to="/forgot-password" className="auth-link">
+              Forgot Password?
+            </Link>
+          </div>
+
+          <button type="submit" className="auth-btn">
+            Login
+          </button>
+        </form>
+
+        <p className="auth-footer">
+          Don’t have an account?{" "}
+          <Link to="/signup" className="auth-link">
+            Sign Up
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}

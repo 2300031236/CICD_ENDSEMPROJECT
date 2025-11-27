@@ -1,0 +1,21 @@
+# =========================
+# Step 1: Use official OpenJDK image
+# =========================
+FROM openjdk:20-jdk-slim
+
+# Set working directory inside container
+WORKDIR /app
+
+# Copy the built WAR file into the container
+COPY target/backend-0.0.1-SNAPSHOT.war app.war
+
+# =========================
+# Step 2: Expose correct port
+# =========================
+# Make sure Spring Boot runs on port 8080 inside container
+EXPOSE 8080
+
+# =========================
+# Step 3: Run the WAR file
+# =========================
+ENTRYPOINT ["java", "-jar", "app.war"]

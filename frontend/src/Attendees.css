@@ -1,0 +1,164 @@
+.attendee-container {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 30%, #f3e8ff, #faf5ff 80%);
+  font-family: "Poppins", sans-serif;
+  padding: 2.5rem 4rem;
+  color: #1f1f2f;
+}
+
+/* Header */
+.attendee-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+.attendee-header h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #9333ea, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.welcome {
+  color: #6d28d9;
+  font-weight: 600;
+}
+
+/* Form Card */
+.attendee-form-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+  padding: 2rem 2.5rem;
+  margin-bottom: 2.5rem;
+  backdrop-filter: blur(10px);
+}
+.attendee-form-card h2 {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(90deg, #7c3aed, #9333ea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.attendee-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.attendee-form input {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 10px;
+  background: #f9fafb;
+  font-size: 0.95rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  transition: 0.3s;
+}
+.attendee-form input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+}
+.attendee-form button {
+  background: linear-gradient(90deg, #7c3aed, #9333ea);
+  color: white;
+  border: none;
+  padding: 0.9rem 1.8rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.attendee-form button:hover {
+  background: linear-gradient(90deg, #6d28d9, #7c3aed);
+  transform: translateY(-2px);
+}
+
+/* List */
+.attendee-list h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #7c3aed, #9333ea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+.attendee-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+.attendee-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 25px rgba(124, 58, 237, 0.1);
+  transition: all 0.3s ease;
+}
+.attendee-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 35px rgba(124, 58, 237, 0.2);
+}
+.attendee-card h3 {
+  font-weight: 700;
+  color: #4f46e5;
+  margin-bottom: 0.4rem;
+}
+.attendee-card p {
+  color: #555;
+  font-size: 0.9rem;
+}
+.event-tag {
+  display: inline-block;
+  background: #ede9fe;
+  color: #6d28d9;
+  padding: 0.3rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+.delete {
+  margin-top: 1rem;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.delete:hover {
+  background: #ef4444;
+  color: white;
+}
+
+/* Empty */
+.no-attendees {
+  text-align: center;
+  font-style: italic;
+  color: #888;
+  margin-top: 1.5rem;
+}
+.add-btn {
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.8rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+  transition: all 0.25s ease;
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.5);
+}

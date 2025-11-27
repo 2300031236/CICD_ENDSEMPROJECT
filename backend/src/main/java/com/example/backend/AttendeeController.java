@@ -1,0 +1,32 @@
+package com.example.backend;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+@RestController
+@RequestMapping("/attendees")
+@CrossOrigin(origins = "http://localhost:3000") // frontend URL
+public class AttendeeController {
+
+    @Autowired
+    private AttendeeRepository attendeeRepository;
+
+    // 🟢 Create
+    @PostMapping
+    public Attendee createAttendee(@RequestBody Attendee attendee) {
+        return attendeeRepository.save(attendee);
+    }
+
+    // 🔵 Read all
+    @GetMapping
+    public List<Attendee> getAllAttendees() {
+        return attendeeRepository.findAll();
+    }
+
+    // 🔴 Delete
+    @DeleteMapping("/{id}")
+    public void deleteAttendee(@PathVariable Long id) {
+        attendeeRepository.deleteById(id);
+    }
+}
