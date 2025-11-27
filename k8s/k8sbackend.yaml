@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        # Your image from Docker Hub
+        image: bhuvanesh726/event-backend:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080  # <-- FIXED: Spring Boot runs on 8080 inside
+        env:
+        - name: SPRING_DATASOURCE_URL
+          # <-- FIXED: Added 'allowPublicKeyRetrieval' and changed DB name to 'use_db'
+          value: "jdbc:mysql://mysql:3306/use_db?allowPublicKeyRetrieval=true&useSSL=false"
+        - name: SPRING_DATASOURCE_USERNAME
+          value: "root"
+        - name: SPRING_DATASOURCE_PASSWORD
+          value: "Mmsdsg123@"  # <-- FIXED: Updated to your new password
+        - name: SPRING_JPA_HIBERNATE_DDL_AUTO
+          value: "update"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  type: LoadBalancer
+  selector:
+    app: backend
+  ports:
+    - protocol: TCP
+      port: 8081       # External Port (We keep 8081 to match your Frontend code)
+      targetPort: 8080 # Internal Port (Must match containerPort above)
